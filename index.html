@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0a0812"/>
+<title>Mi Universo ✨</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0812;--gold:#f0c96a;--gold2:#e8a84a;--rose:#f7a8c4;
+  --lilac:#c4b5f7;--teal:#7ef0e0;--white:#faf6ff;--muted:#9990bb;
+  --card:rgba(255,255,255,0.04);--border:rgba(240,201,106,0.15);
+}
+html,body{height:100%;background:var(--bg);overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;color:var(--white);
+  background:radial-gradient(ellipse at 20% 0%,#1a0a2e 0%,var(--bg) 60%),
+             radial-gradient(ellipse at 80% 100%,#0d1a2e 0%,transparent 60%);
+  min-height:100vh;padding-bottom:80px}
+
+/* STARS */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.1}to{opacity:.8}}
+
+/* LAYOUT */
+.page{display:none;position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 18px}
+.page.active{display:block}
+
+/* NAV */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(10,8,18,.97);backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;padding:8px 0 14px}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;cursor:pointer;color:var(--muted);
+  font-family:'DM Sans',sans-serif;font-size:10px;padding:4px 8px;
+  border-radius:10px;transition:all .2s}
+.nav-btn .ico{font-size:22px;transition:transform .2s;display:block}
+.nav-btn.active{color:var(--gold)}
+.nav-btn.active .ico{transform:scale(1.2)}
+
+/* HEADERS */
+.page-header{padding:48px 0 16px;text-align:center}
+.page-header h1,.page-header h2{
+  font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--rose) 50%,var(--lilac) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+.page-header h1{font-size:2.6rem;margin-bottom:6px}
+.page-header h2{font-size:2rem}
+.page-header p{font-size:12px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-top:4px}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:22px;margin-bottom:16px;backdrop-filter:blur(10px)}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;
+  color:var(--gold);margin-bottom:12px}
+.card-body{font-size:14px;color:rgba(250,246,255,.8);line-height:1.7}
+.card-body p{margin-bottom:6px}
+
+/* AFF CARD */
+.aff-card{background:linear-gradient(135deg,rgba(240,201,106,.12),rgba(247,168,196,.08));
+  border:1px solid rgba(240,201,106,.3);border-radius:20px;padding:28px 22px;
+  text-align:center;margin-bottom:16px;cursor:pointer}
+.aff-text{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-style:italic;
+  color:var(--white);line-height:1.5;animation:fadeIn .8s ease}
+.aff-hint{font-size:10px;color:var(--muted);margin-top:10px;letter-spacing:.1em}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* BOOK CARD */
+.book-card{background:linear-gradient(135deg,rgba(196,181,247,.08),rgba(126,240,224,.05));
+  border:1px solid rgba(196,181,247,.2);border-radius:20px;padding:22px;margin-bottom:16px}
+.book-label{font-size:10px;color:var(--lilac);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.book-quote{font-family:'Cormorant Garamond',serif;font-size:1.1rem;
+  font-style:italic;color:var(--white);line-height:1.6}
+
+/* QUESTION BOX */
+.q-box{background:linear-gradient(135deg,rgba(126,240,224,.06),rgba(196,181,247,.06));
+  border:1px solid rgba(126,240,224,.2);border-radius:20px;padding:22px;
+  text-align:center;margin-bottom:16px}
+.q-label{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:1.15rem;
+  color:var(--teal);font-style:italic;line-height:1.5}
+
+/* INPUTS */
+input,textarea{width:100%;background:rgba(255,255,255,.05);
+  border:1px solid var(--border);border-radius:12px;
+  color:var(--white);font-family:'DM Sans',sans-serif;
+  font-size:14px;padding:12px 16px;outline:none;resize:none;
+  transition:border .2s}
+input:focus,textarea:focus{border-color:rgba(240,201,106,.5)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 24px;border-radius:50px;font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:500;cursor:pointer;border:none;
+  width:100%;transition:all .25s;margin-top:12px}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a0a2e}
+.btn-gold:active{opacity:.85}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--gold)}
+.btn-row{display:flex;gap:10px;margin-top:14px}
+.btn-row .btn{flex:1;margin-top:0}
+
+/* PORTAL */
+.portal{text-align:center;padding:8px 0;position:relative}
+.portal-circle{width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,201,106,.25) 0%,rgba(196,181,247,.1) 60%,transparent 100%);
+  border:2px solid rgba(240,201,106,.35);margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;font-size:2.5rem;
+  animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 20px rgba(240,201,106,.2);transform:scale(1)}
+  50%{box-shadow:0 0 40px rgba(240,201,106,.4);transform:scale(1.04)}}
+
+/* PARTICLE */
+.particle{position:absolute;width:8px;height:8px;border-radius:50%;
+  pointer-events:none;top:50%;left:50%;
+  animation:burst 1.2s ease-out forwards}
+@keyframes burst{
+  0%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  100%{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(0);opacity:0}}
+
+/* REFRAME RESULT */
+.reframe-result{background:linear-gradient(135deg,rgba(200,247,168,.08),rgba(126,240,224,.06));
+  border:1px solid rgba(200,247,168,.25);border-radius:14px;padding:16px;margin-top:14px;
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#c8f7a8;
+  font-style:italic;line-height:1.7;animation:fadeIn .5s ease}
+
+/* GRATITUDE HISTORY */
+.grat-entry{border-bottom:1px solid rgba(240,201,106,.1);padding:10px 0}
+.grat-date{font-size:10px;color:var(--muted);margin-bottom:4px;letter-spacing:.05em}
+.grat-item{display:flex;gap:8px;font-size:13px;color:rgba(250,246,255,.75);margin-bottom:2px}
+.grat-dot{color:var(--gold)}
+
+/* CHECKLIST */
+.check-item{display:flex;align-items:center;gap:12px;padding:11px 0;
+  border-bottom:1px solid rgba(240,201,106,.1);cursor:pointer;
+  font-size:14px;color:rgba(250,246,255,.75);transition:all .2s;user-select:none}
+.check-item.done{color:var(--gold);text-decoration:line-through}
+.check-box{width:22px;height:22px;border-radius:7px;flex-shrink:0;
+  border:1.5px solid rgba(240,201,106,.3);background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:#1a0a2e;font-weight:700;transition:all .2s}
+.check-item.done .check-box{background:var(--gold);border-color:var(--gold)}
+
+/* AFF LIST */
+.aff-item{background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:all .3s;
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;
+  font-style:italic;line-height:1.6;color:rgba(250,246,255,.85)}
+.aff-item.active{border-color:rgba(240,201,106,.5);background:rgba(240,201,106,.06);color:var(--gold)}
+
+/* MANTRA */
+.mantra{text-align:center;padding:16px;font-family:'Cormorant Garamond',serif;
+  font-size:.95rem;font-style:italic;color:rgba(240,201,106,.55);letter-spacing:.05em}
+
+/* TOAST */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+  background:rgba(240,201,106,.97);color:#1a0a2e;padding:12px 24px;
+  border-radius:50px;font-size:13px;font-weight:600;z-index:999;
+  white-space:nowrap;box-shadow:0 4px 20px rgba(240,201,106,.4);
+  animation:toastIn .3s ease;pointer-events:none}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* TRAIN CARD */
+.train-tip{font-family:'Cormorant Garamond',serif;font-size:1.15rem;
+  font-style:italic;color:rgba(250,246,255,.9);line-height:1.6;
+  padding:10px 0;text-align:center;animation:fadeIn .5s ease}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<!-- INICIO -->
+<div class="page active" id="p-inicio">
+  <div class="page-header">
+    <h1>Mi Universo</h1>
+    <p>Alineada · Agradecida · Abundante</p>
+  </div>
+  <div class="aff-card" onclick="nextAff()">
+    <p class="aff-text" id="aff-display"></p>
+    <p class="aff-hint">Toca para la siguiente ✨</p>
+  </div>
+  <div class="book-card">
+    <p class="book-label" id="book-label"></p>
+    <p class="book-quote" id="book-quote"></p>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="prevBook()">← Anterior</button>
+      <button class="btn btn-outline" onclick="nextBook()">Siguiente →</button>
+    </div>
+  </div>
+  <div class="q-box">
+    <p class="q-label">Pregunta de Access Consciousness</p>
+    <p class="q-text" id="q-display"></p>
+    <button class="btn btn-outline" onclick="nextQ()" style="margin-top:14px">Nueva pregunta ✨</button>
+  </div>
+  <p class="mantra">Todo en mi vida llega a mí con facilidad, gozo y gloria</p>
+</div>
+
+<!-- PEDIR -->
+<div class="page" id="p-pedir">
+  <div class="page-header">
+    <h2>Pedir al Universo</h2>
+    <p>Pide · Cree · Recibe</p>
+  </div>
+  <div class="card">
+    <p class="card-title">🌙 El Ritual</p>
+    <div class="card-body">
+      <p>1. Respira 3 veces profundo</p>
+      <p>2. Escribe tu deseo en presente</p>
+      <p>3. Siéntelo como si ya es tuyo</p>
+      <p>4. Envíalo y suéltalo con gratitud</p>
+    </div>
+  </div>
+  <div class="card">
+    <p class="card-title">✍️ Mi deseo de hoy</p>
+    <textarea id="wish-input" rows="4" placeholder="Escribe en presente: 'Gracias universo porque ya tengo...' ✨"></textarea>
+    <div class="portal" id="portal-area">
+      <div class="portal-circle">🌟</div>
+      <button class="btn btn-gold" onclick="sendWish()" id="wish-btn">🙏 Enviar mi deseo</button>
+    </div>
+  </div>
+  <div class="book-card">
+    <p class="book-label">Pide y Se Te Dará — Esther Hicks</p>
+    <p class="book-quote">"Tu único trabajo es alinearte con lo que deseas. El universo hace el resto."</p>
+  </div>
+</div>
+
+<!-- GRATITUD -->
+<div class="page" id="p-gratitud">
+  <div class="page-header">
+    <h2>Gratitud Diaria</h2>
+    <p>Lo que agradeces, crece</p>
+  </div>
+  <div class="card">
+    <p class="card-title">💛 Hoy agradezco...</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+      <input id="g1" placeholder="1. Algo por lo que estoy agradecida..."/>
+      <input id="g2" placeholder="2. Algo por lo que estoy agradecida..."/>
+      <input id="g3" placeholder="3. Algo por lo que estoy agradecida..."/>
+    </div>
+    <button class="btn btn-gold" onclick="saveGrat()">💛 Guardar gratitud</button>
+  </div>
+  <div class="card" id="grat-history" style="display:none">
+    <p class="card-title">📖 Mi historial</p>
+    <div id="grat-list"></div>
+  </div>
+  <div class="book-card">
+    <p class="book-label">El Secreto — Rhonda Byrne</p>
+    <p class="book-quote">"La gratitud es el puente entre donde estás y donde quieres estar."</p>
+  </div>
+</div>
+
+<!-- MENTE -->
+<div class="page" id="p-pensamientos">
+  <div class="page-header">
+    <h2>Transforma tu mente</h2>
+    <p>Cambia el pensamiento, cambia la vida</p>
+  </div>
+  <div class="card">
+    <p class="card-title">💭 ¿Qué pensamiento negativo tienes?</p>
+    <textarea id="neg-input" rows="3" placeholder="Escribe lo que estás pensando o sintiendo..."></textarea>
+    <button class="btn btn-gold" onclick="reframe()">🌸 Transformar este pensamiento</button>
+    <div id="reframe-result" style="display:none" class="reframe-result"></div>
+  </div>
+  <div class="card">
+    <p class="card-title">🛑 Cuando te irrite algo...</p>
+    <div class="card-body">
+      <p>1. Pausa. Respira 3 veces.</p>
+      <p>2. ¿Esto importará en una semana?</p>
+      <p>3. Su actitud es de él. Tu paz es tuya.</p>
+      <p>4. Di: <em>"Elijo mi paz ahora mismo."</em></p>
+    </div>
+  </div>
+  <div class="book-card">
+    <p class="book-label">Louise Hay — Usted Puede Sanar Su Vida</p>
+    <p class="book-quote">"Estoy dispuesta a soltar el patrón que crea esta situación."</p>
+  </div>
+</div>
+
+<!-- AFIRMACIONES -->
+<div class="page" id="p-afirmaciones">
+  <div class="page-header">
+    <h2>Mis Afirmaciones</h2>
+    <p>Repite · Siente · Cree</p>
+  </div>
+  <div id="aff-list"></div>
+  <p class="mantra">Todo en mi vida llega a mí con facilidad, gozo y gloria ✨</p>
+</div>
+
+<!-- ENTRENA -->
+<div class="page" id="p-entrena">
+  <div class="page-header">
+    <h2>Cuerpo & Energía</h2>
+    <p>Tu cuerpo fuerte atrae vida fuerte</p>
+  </div>
+  <div class="card" style="text-align:center">
+    <p class="card-title">💪 Tu motivación de hoy</p>
+    <p class="train-tip" id="train-tip"></p>
+    <button class="btn btn-gold" onclick="nextTrain()">Nueva motivación 🔥</button>
+  </div>
+  <div class="card">
+    <p class="card-title">✅ Mi checklist de hoy</p>
+    <div id="checklist"></div>
+  </div>
+  <div class="book-card">
+    <p class="book-label">Access Consciousness — Gary Douglas</p>
+    <p class="book-quote">"Tu cuerpo es un aliado, no un enemigo. Escúchalo, muévelo, celébralo."</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-btn active" onclick="goTo('inicio',this)">
+    <span class="ico">🌟</span>Inicio
+  </button>
+  <button class="nav-btn" onclick="goTo('pedir',this)">
+    <span class="ico">🙏</span>Pedir
+  </button>
+  <button class="nav-btn" onclick="goTo('gratitud',this)">
+    <span class="ico">💛</span>Gratitud
+  </button>
+  <button class="nav-btn" onclick="goTo('pensamientos',this)">
+    <span class="ico">💭</span>Mente
+  </button>
+  <button class="nav-btn" onclick="goTo('afirmaciones',this)">
+    <span class="ico">✨</span>Afirmar
+  </button>
+  <button class="nav-btn" onclick="goTo('entrena',this)">
+    <span class="ico">💪</span>Entrena
+  </button>
+</nav>
+
+<script>
+const AFFIRMATIONS=[
+  "Todo en mi vida llega a mí con facilidad, gozo y gloria ✨",
+  "Soy una mujer poderosa, libre y abundante 💛",
+  "El dinero fluye hacia mí de formas que ni imagino 💰",
+  "Elijo mi paz. Nadie puede robarme la alegría 🌸",
+  "Estoy alineada con todo lo que deseo 🌙",
+  "Merezco amor, lujo, libertad y felicidad 💎",
+  "Mi trading genera abundancia con facilidad 📈",
+  "Soy agradecida y el universo me responde siempre 🙏",
+  "Irradio positividad y atraigo situaciones hermosas 🌺",
+  "Vivo con ilusión, siempre hay algo que me emociona 🌟",
+  "Entreno con disciplina y amor. Mi cuerpo es poderoso 💪",
+];
+
+const BOOKS=[
+  {l:"El Secreto — Rhonda Byrne",q:"Lo que piensas y sientes es lo que atraes. Siente ya que lo tienes."},
+  {l:"Access Consciousness — Gary Douglas",q:"La consciencia puede cambiar cualquier cosa. Tú eres un ser infinito con capacidad ilimitada."},
+  {l:"El Universo Te Respalda — Gabrielle Bernstein",q:"Cuando te alineas con el amor y la gratitud, el universo conspira a tu favor."},
+  {l:"Pide y Se Te Dará — Esther Hicks",q:"Tu único trabajo es alinearte con lo que deseas. El universo hace el resto."},
+  {l:"Usted Puede Sanar Su Vida — Louise Hay",q:"Tus pensamientos crean tu realidad. Cambia el pensamiento, cambia tu vida."},
+  {l:"La Riqueza Correcta para Ti — Alan Cohen",q:"La abundancia no es algo que perseguimos. Es algo que permitimos."},
+];
+
+const QUESTIONS=[
+  "¿Qué más es posible para mí hoy?",
+  "¿Cómo puede esto ser mejor de lo que imagino?",
+  "¿Qué se requiere para que mi vida de sueños llegue hoy?",
+  "Si no tuviera miedo, ¿qué elegiría ahora mismo?",
+  "¿Qué tomaría para que esto fluya con facilidad?",
+  "¿Y si ya tengo todo lo que necesito para lograrlo?",
+  "¿Qué elegiría si supiera que el universo me respalda?",
+];
+
+const REFRAMES=[
+  {k:"irritada",v:"Elijo ver lo bueno. Mi paz es mía y nadie puede quitármela."},
+  {k:"novio",v:"Elijo ver lo bueno en él. Llevamos 7 años y hay mucho amor. Esa magia puede renacer."},
+  {k:"trading",v:"Llevo casi un año aprendiendo. Estoy a punto de cruzar la línea. Ya lo logré antes."},
+  {k:"dinero",v:"El dinero fluye hacia mí. Mi abundancia está en camino con facilidad, gozo y gloria."},
+  {k:"mal humor",v:"Respiro. Elijo mi humor. Este momento es temporal y yo soy más fuerte que él."},
+  {k:"no avanzo",v:"Cada pequeño paso es progreso real. Creé un negocio de cero. Puedo crear lo que quiera."},
+  {k:"sola",v:"Estoy conectada con el universo. Atraigo personas que me elevan y me hacen feliz."},
+  {k:"cansada",v:"Mi cuerpo pide descanso y eso está bien. Me cuido porque me lo merezco."},
+];
+
+const TRAINING=[
+  "💪 30 minutos de entrenamiento hoy — ¡tu cuerpo te lo agradece!",
+  "🥤 ¿Ya tomaste tu batido? El cuerpo fuerte atrae vida fuerte.",
+  "🧘 5 minutos de respiración antes de entrenar. Conecta mente y cuerpo.",
+  "🏃 Una caminata también cuenta. Mueve tu energía y mueves tu vida.",
+  "💃 Pon tu canción favorita y entrena bailando. La alegría también es ejercicio.",
+  "🌅 Entrena por la mañana y domina el día desde el principio.",
+  "🔥 Cada repetición te acerca más a la versión de ti que sueñas ser.",
+];
+
+const CHECKLIST=[
+  "Entrené hoy 💪","Tomé mi batido 🥤","Tomé agua suficiente 💧",
+  "Me moví al menos 30 min 🚶‍♀️","Me cuidé y me mimé 🌸",
+  "Hice mi journaling 📓","Leí mi carta de manifestación 💌",
+];
+
+let affIdx=0,bookIdx=0,qIdx=0,trainIdx=0;
+
+// Init stars
+(function(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const sz=(Math.random()*2+1)+'px';
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz};height:${sz};opacity:${Math.random()*.6+.2};animation-delay:${Math.random()*4}s`;
+    c.appendChild(s);
+  }
+})();
+
+// Init affirmation display
+function updateAff(){
+  const el=document.getElementById('aff-display');
+  el.style.animation='none';
+  el.offsetHeight;
+  el.style.animation='fadeIn .8s ease';
+  el.textContent=AFFIRMATIONS[affIdx];
+}
+function nextAff(){affIdx=(affIdx+1)%AFFIRMATIONS.length;updateAff();}
+setInterval(()=>{affIdx=(affIdx+1)%AFFIRMATIONS.length;updateAff();},5000);
+updateAff();
+
+// Book
+function updateBook(){
+  document.getElementById('book-label').textContent='📖 '+BOOKS[bookIdx].l;
+  document.getElementById('book-quote').textContent='"'+BOOKS[bookIdx].q+'"';
+}
+function nextBook(){bookIdx=(bookIdx+1)%BOOKS.length;updateBook();}
+function prevBook(){bookIdx=(bookIdx-1+BOOKS.length)%BOOKS.length;updateBook();}
+updateBook();
+
+// Questions
+function updateQ(){
+  const el=document.getElementById('q-display');
+  el.style.animation='none';el.offsetHeight;el.style.animation='fadeIn .5s ease';
+  el.textContent='"'+QUESTIONS[qIdx]+'"';
+}
+function nextQ(){qIdx=(qIdx+1)%QUESTIONS.length;updateQ();}
+updateQ();
+
+// Nav
+function goTo(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// Toast
+function toast(msg){
+  const existing=document.querySelector('.toast');
+  if(existing)existing.remove();
+  const t=document.createElement('div');
+  t.className='toast';t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+
+// Wish / Send
+function sendWish(){
+  const v=document.getElementById('wish-input').value.trim();
+  if(!v)return;
+  const btn=document.getElementById('wish-btn');
+  btn.textContent='✨ Enviado al universo...';
+  btn.disabled=true;
+  // particles
+  const portal=document.getElementById('portal-area');
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const angle=(360/20)*i;
+    const rad=angle*Math.PI/180;
+    const dist=80;
+    const colors=['#f0c96a','#f7a8c4','#a8d8f7','#c8f7a8','#c4b5f7'];
+    p.style.cssText=`background:${colors[i%5]};--tx:${Math.cos(rad)*dist}px;--ty:${Math.sin(rad)*dist}px`;
+    portal.appendChild(p);
+    setTimeout(()=>p.remove(),1300);
+  }
+  toast('✨ Tu deseo viaja al universo ahora mismo');
+  setTimeout(()=>{
+    btn.textContent='🙏 Enviar mi deseo';
+    btn.disabled=false;
+    document.getElementById('wish-input').value='';
+  },3500);
+}
+
+// Gratitude
+function saveGrat(){
+  const items=[
+    document.getElementById('g1').value.trim(),
+    document.getElementById('g2').value.trim(),
+    document.getElementById('g3').value.trim(),
+  ].filter(Boolean);
+  if(!items.length)return;
+  const saved=JSON.parse(localStorage.getItem('grats')||'[]');
+  saved.unshift({date:new Date().toLocaleDateString('es-ES'),items});
+  if(saved.length>10)saved.pop();
+  localStorage.setItem('grats',JSON.stringify(saved));
+  document.getElementById('g1').value='';
+  document.getElementById('g2').value='';
+  document.getElementById('g3').value='';
+  renderGrats();
+  toast('💛 Gratitud guardada. El universo escucha.');
+}
+function renderGrats(){
+  const saved=JSON.parse(localStorage.getItem('grats')||'[]');
+  const hist=document.getElementById('grat-history');
+  const list=document.getElementById('grat-list');
+  if(!saved.length){hist.style.display='none';return;}
+  hist.style.display='block';
+  list.innerHTML=saved.map(e=>`
+    <div class="grat-entry">
+      <div class="grat-date">${e.date}</div>
+      ${e.items.map(i=>`<div class="grat-item"><span class="grat-dot">✦</span>${i}</div>`).join('')}
+    </div>`).join('');
+}
+renderGrats();
+
+// Reframe
+function reframe(){
+  const v=document.getElementById('neg-input').value.trim();
+  if(!v)return;
+  const lower=v.toLowerCase();
+  const match=REFRAMES.find(r=>lower.includes(r.k));
+  const res=match?match.v:'Este pensamiento ya no me sirve. Lo suelto con amor y elijo pensamientos que me elevan. ¡Soy capaz de todo! 🌸';
+  const el=document.getElementById('reframe-result');
+  el.style.display='block';
+  el.style.animation='none';el.offsetHeight;el.style.animation='fadeIn .5s ease';
+  el.textContent='✦ '+res;
+}
+
+// Affirmations list
+(function(){
+  const list=document.getElementById('aff-list');
+  AFFIRMATIONS.forEach((a,i)=>{
+    const d=document.createElement('div');
+    d.className='aff-item'+(i===0?' active':'');
+    d.textContent=a;
+    d.onclick=()=>{
+      document.querySelectorAll('.aff-item').forEach(x=>x.classList.remove('active'));
+      d.classList.add('active');
+      affIdx=i;updateAff();
+      toast('✨ Afirmación activada');
+    };
+    list.appendChild(d);
+  });
+})();
+
+// Training
+function updateTrain(){
+  const el=document.getElementById('train-tip');
+  el.style.animation='none';el.offsetHeight;el.style.animation='fadeIn .5s ease';
+  el.textContent=TRAINING[trainIdx];
+}
+function nextTrain(){trainIdx=(trainIdx+1)%TRAINING.length;updateTrain();}
+updateTrain();
+
+// Checklist
+(function(){
+  const c=document.getElementById('checklist');
+  CHECKLIST.forEach(item=>{
+    const d=document.createElement('div');
+    d.className='check-item';
+    d.innerHTML=`<div class="check-box"></div>${item}`;
+    d.onclick=()=>{
+      d.classList.toggle('done');
+      d.querySelector('.check-box').textContent=d.classList.contains('done')?'✓':'';
+    };
+    c.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
